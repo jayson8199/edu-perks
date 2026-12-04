@@ -19,6 +19,7 @@ TEXT_FIELDS = (
 REQUIRED_FIELDS = TEXT_FIELDS + ("school_email_only",)
 VALUE_TEXT_FIELDS = ("regular_access", "student_extra", "free_duration")
 OFFER_KINDS = {"bundle", "student_free", "limited_free", "student_discount", "public_free", "unconfirmed"}
+VERIFICATION_ROUTES = {"school_email", "github", "partner", "document", "mixed", "none", "unclear"}
 
 
 def validate_https_url(url, label):
@@ -78,6 +79,18 @@ def validate(data):
         for key in VALUE_TEXT_FIELDS:
             if key in item and (not isinstance(item[key], str) or not item[key].strip()):
                 raise ValueError(f"{label}的 {key} 必须为非空字符串。")
+        for key in ("value_label", "verification_note"):
+            if key in item and (not isinstance(item[key], str) or not item[key].strip()):
+                raise ValueError(f"{label}的 {key} 必须为非空字符串。")
+        if "verification_route" in item and (not isinstance(item["verification_route"], str) or item["verification_route"] not in VERIFICATION_ROUTES):
+            raise ValueError(f"{label}的 verification_route 不支持。")
+        if "discount_percent" in item:
+            percent = item["discount_percent"]
+            if type(percent) not in (int, float) or not 0 < percent <= 100 or item.get("offer_kind") != "student_discount":
+                raise ValueError(f"{label}的 discount_percent 必须是学生折扣的有效百分比。")
+        if "free_months" in item:
+            if type(item["free_months"]) is not int or item["free_months"] <= 0 or item.get("offer_kind") not in {"student_free", "limited_free"}:
+                raise ValueError(f"{label}的 free_months 必须是学生免费权益或额度的正整数月数。")
         if "value_sources" in item:
             if not isinstance(item["value_sources"], list):
                 raise ValueError(f"{label}的 value_sources 必须为网址数组。")

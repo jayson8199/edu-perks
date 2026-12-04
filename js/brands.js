@@ -149,5 +149,50 @@ window.EDU_BRANDS = {
     "src": "assets/brands/1password.svg",
     "background": "#ffffff",
     "source": "https://1password.com/favicon/pinned-tab-v2.svg"
+  },
+  "Spotify": {
+    "src": "assets/brands/spotify.png",
+    "background": "#ffffff",
+    "source": "https://wwwmarketing.scdn.co/img/favicon-96x96.png"
+  },
+  "YouTube": {
+    "src": "assets/brands/youtube.png",
+    "background": "#ffffff",
+    "source": "https://www.youtube.com/s/desktop/83407742/img/favicon_144x144.png"
+  },
+  "BTS SkyTrain": {
+    "src": "assets/brands/bts.jpg",
+    "background": "#ffffff",
+    "source": "https://www.bts.co.th/eng/files/uploads/home-page/img/logoo.jpg"
+  },
+  "BEM / Bangkok MRT": {
+    "src": "assets/brands/mrt.png",
+    "background": "#ffffff",
+    "source": "https://metro.bemplc.co.th/Images/widget/logo-mrt.fw.png"
+  },
+  "Sketch": {
+    "src": "assets/brands/sketch.svg",
+    "background": "#ffffff",
+    "source": "https://www.sketch.com/images/metadata/icon-16.svg"
+  },
+  "Obsidian": {
+    "src": "assets/brands/obsidian.svg",
+    "background": "#ffffff",
+    "source": "https://obsidian.md/favicon.svg"
+  },
+  "Readwise": {
+    "src": "assets/brands/readwise.png",
+    "background": "#ffffff",
+    "source": "https://d34adp677peecb.cloudfront.net/static/images/favicons/favicon-32x32.8706bd85b82f.png"
+  },
+  "Ableton": {
+    "src": "assets/brands/ableton.svg",
+    "background": "#ffffff",
+    "source": "https://cdn-resources.ableton.com/80bA26cPQ1hEJDFjpUKntxfqdmG3ZykO/static/images/ableton-hallmark.ef5355379032.svg"
+  },
+  "Shapr3D": {
+    "src": "assets/brands/shapr3d.png",
+    "background": "#ffffff",
+    "source": "https://cdn.prod.website-files.com/5fcde6f56fdac5769934eead/69a1b5c6e91ebbaa551b6978_90e40725615f2319aad76c116adb84ec_logo-gradient.png"
   }
 };

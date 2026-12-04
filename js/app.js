@@ -10,6 +10,8 @@
     email: byId('email-only'),
     uncertain: byId('show-uncertain'),
     sort: byId('sort-select'),
+    kind: byId('offer-kind-filter'),
+    verification: byId('verification-filter'),
     clear: byId('clear-filters'),
     count: byId('result-count'),
     source: byId('data-source'),
@@ -34,7 +36,12 @@
     unclear: '泰国适用不明',
   };
   const thailandPriority = { yes: 0, unclear: 1, no: 2 };
-  const searchableFields = ['name', 'vendor', 'benefit', 'notes', 'regular_access', 'student_extra', 'free_duration', 'price_after'];
+  const searchableFields = ['name', 'vendor', 'benefit', 'notes', 'regular_access', 'student_extra', 'free_duration', 'price_after', 'value_label', 'verify_method', 'verification_note'];
+  const verificationLabels = {
+    school_email: '学校邮箱', github: '先过 GitHub 学生认证', partner: '第三方学生认证',
+    document: '在读材料审核', mixed: '多种验证方式', none: '无需学生验证', unclear: '验证要求待核实',
+  };
+  const valuePriority = { student_free: 0, limited_free: 1, student_discount: 2, bundle: 3, unconfirmed: 4, public_free: 5 };
   const offerKindLabels = {
     bundle: '优惠合集·与单项有重叠',
     student_free: '学生免费升级',
@@ -112,6 +119,25 @@
           throw new Error(`${position}的 ${field} 必须为非空字符串。`);
         }
       });
+      ['value_label', 'verification_note'].forEach((field) => {
+        if (Object.hasOwn(offer, field) && (typeof offer[field] !== 'string' || !offer[field].trim())) {
+          throw new Error(`${position}的 ${field} 必须为非空字符串。`);
+        }
+      });
+      if (Object.hasOwn(offer, 'verification_route') &&
+          (typeof offer.verification_route !== 'string' || !Object.hasOwn(verificationLabels, offer.verification_route))) {
+        throw new Error(`${position}的 verification_route 格式不正确。`);
+      }
+      if (Object.hasOwn(offer, 'discount_percent') &&
+          (typeof offer.discount_percent !== 'number' || !Number.isFinite(offer.discount_percent) ||
+           offer.discount_percent <= 0 || offer.discount_percent > 100 || offer.offer_kind !== 'student_discount')) {
+        throw new Error(`${position}的 discount_percent 必须是学生折扣的有效百分比。`);
+      }
+      if (Object.hasOwn(offer, 'free_months') &&
+          (!Number.isInteger(offer.free_months) || offer.free_months <= 0 ||
+           !['student_free', 'limited_free'].includes(offer.offer_kind))) {
+        throw new Error(`${position}的 free_months 必须是学生免费权益或额度的正整数月数。`);
+      }
       if (Object.hasOwn(offer, 'value_sources')) {
         if (!Array.isArray(offer.value_sources)) throw new Error(`${position}的 value_sources 必须为网址数组。`);
         offer.value_sources.forEach(officialUrl);
@@ -177,7 +203,9 @@
     ui.email.checked = params.get('email') === '1';
     ui.uncertain.checked = params.get('uncertain') !== '0';
     const sort = params.get('sort');
-    ui.sort.value = ['name', 'thailand'].includes(sort) ? sort : 'data';
+    ui.sort.value = ['name', 'thailand', 'value', 'discount', 'duration'].includes(sort) ? sort : 'data';
+    ui.kind.value = Object.hasOwn(offerKindLabels, params.get('kind')) ? params.get('kind') : '';
+    ui.verification.value = Object.hasOwn(verificationLabels, params.get('verify')) ? params.get('verify') : '';
   }
 
   function saveState() {
@@ -188,6 +216,8 @@
     if (ui.email.checked) params.set('email', '1');
     if (!ui.uncertain.checked) params.set('uncertain', '0');
     if (ui.sort.value !== 'data') params.set('sort', ui.sort.value);
+    if (ui.kind.value) params.set('kind', ui.kind.value);
+    if (ui.verification.value) params.set('verify', ui.verification.value);
     const next = params.toString();
     if (window.location.hash.slice(1) === next) return;
     const url = new URL(window.location.href);
@@ -213,7 +243,7 @@
     const brand = window.EDU_BRANDS && Object.hasOwn(window.EDU_BRANDS, vendor)
       ? window.EDU_BRANDS[vendor] : null;
     if (!brand || typeof brand.src !== 'string' ||
-        !/^assets\/brands\/[a-z0-9-]+\.(?:svg|png|ico|webp)$/i.test(brand.src)) {
+        !/^assets\/brands\/[a-z0-9-]+\.(?:svg|png|ico|webp|jpe?g)$/i.test(brand.src)) {
       return icon;
     }
     if (typeof brand.background === 'string' && /^#[0-9a-f]{6}$/i.test(brand.background)) {
@@ -265,6 +295,23 @@
       comparison.append(row);
     });
     card.append(top, badges, comparison);
+
+    const highlight = element('div', 'value-highlight');
+    highlight.append(element('p', 'value-label', offer.value_label || offerKindLabels[offer.offer_kind] || '优惠力度待核实'));
+    if (offer.status === 'verified' && offer.discount_percent) {
+      highlight.append(element('span', 'metric-chip', `省 ${offer.discount_percent}%`));
+    }
+    if (offer.status === 'verified' && offer.free_months) {
+      highlight.append(element('span', 'metric-chip', `免费 / 额度期 ${offer.free_months} 个月`));
+    }
+    card.insertBefore(highlight, comparison);
+    const route = offer.verification_route || 'unclear';
+    const verification = element('div', 'verification-summary');
+    verification.append(
+      element('p', 'verification-title', verificationLabels[route]),
+      element('p', 'verification-note', offer.verification_note || offer.verify_method),
+    );
+    card.append(verification);
 
     if (offer.status === 'uncertain') {
       card.append(element('p', 'card-reason', `存疑原因：${offer.uncertain_reason}`));
@@ -335,6 +382,8 @@
       return words.every((word) => text.includes(word)) &&
         (!ui.category.value || offer.category === ui.category.value) &&
         (!ui.thailand.value || offer.thailand === ui.thailand.value) &&
+        (!ui.kind.value || offer.offer_kind === ui.kind.value) &&
+        (!ui.verification.value || (offer.verification_route || 'unclear') === ui.verification.value) &&
         (!ui.email.checked || offer.school_email_only) &&
         (ui.uncertain.checked || offer.status === 'verified');
     });
@@ -342,6 +391,13 @@
       filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN', { sensitivity: 'base', numeric: true }));
     } else if (ui.sort.value === 'thailand') {
       filtered.sort((a, b) => thailandPriority[a.thailand] - thailandPriority[b.thailand]);
+    } else if (ui.sort.value === 'value') {
+      filtered.sort((a, b) => (a.status === 'uncertain') - (b.status === 'uncertain') ||
+        (valuePriority[a.offer_kind] ?? 4) - (valuePriority[b.offer_kind] ?? 4));
+    } else if (ui.sort.value === 'discount' || ui.sort.value === 'duration') {
+      const field = ui.sort.value === 'discount' ? 'discount_percent' : 'free_months';
+      const metric = (offer) => offer.status === 'verified' && Number.isFinite(offer[field]) ? offer[field] : -1;
+      filtered.sort((a, b) => metric(b) - metric(a));
     }
     const studentFragment = document.createDocumentFragment();
     const publicFragment = document.createDocumentFragment();
@@ -374,6 +430,8 @@
     ui.email.checked = false;
     ui.uncertain.checked = true;
     ui.sort.value = 'data';
+    ui.kind.value = '';
+    ui.verification.value = '';
     render();
     ui.search.focus();
   }
@@ -393,7 +451,7 @@
         : '暂无优惠数据。优惠随时可能变化，请以官方页面为准。仅供个人使用。';
       ui.source.textContent = `数据来源：${loaded.source}`;
       ui.search.addEventListener('input', () => render());
-      [ui.category, ui.thailand, ui.email, ui.uncertain, ui.sort].forEach((control) => {
+      [ui.category, ui.thailand, ui.email, ui.uncertain, ui.sort, ui.kind, ui.verification].forEach((control) => {
         control.addEventListener('change', () => render());
       });
       ui.clear.addEventListener('click', clearFilters);

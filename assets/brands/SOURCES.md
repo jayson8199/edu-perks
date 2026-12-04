@@ -36,3 +36,19 @@ SVG 已检查，不含脚本、外部资源引用或事件处理器。仅 Perple
 | Tower (fournova) | tower-fournova.svg | https://www.git-tower.com/ | https://www.git-tower.com/_astro/favicon-adaptive.CjPwsp3S.svg | `1549ec10aa71ee14b3f65d8b09bdd8784b5fe14819710e3aedb18f32bc6c3f41` |
 | Appwrite | appwrite.svg | https://appwrite.io/ | https://appwrite.io/logo.svg | `609978c21d5953bf687784f0d6f32814db61c0d1116ab4ba029dab94524d2b8b` |
 | 1Password | 1password.svg | https://1password.com/ | https://1password.com/favicon/pinned-tab-v2.svg | `17f8adf5e07114d34958575a2b7a10407eb4e281314afdc6fa5681736235c0ac` |
+
+## 2026-12-04 生活与创作项目扩展
+
+以下资产取自品牌官方网页声明的图标或品牌图片，仅在本站本地载入。
+
+| 品牌 | 本地文件 | 官方资产来源 |
+| --- | --- | --- |
+| Spotify | assets/brands/spotify.png | https://wwwmarketing.scdn.co/img/favicon-96x96.png |
+| YouTube | assets/brands/youtube.png | https://www.youtube.com/s/desktop/83407742/img/favicon_144x144.png |
+| BTS SkyTrain | assets/brands/bts.jpg | https://www.bts.co.th/eng/files/uploads/home-page/img/logoo.jpg |
+| BEM / Bangkok MRT | assets/brands/mrt.png | https://metro.bemplc.co.th/Images/widget/logo-mrt.fw.png |
+| Sketch | assets/brands/sketch.svg | https://www.sketch.com/images/metadata/icon-16.svg |
+| Obsidian | assets/brands/obsidian.svg | https://obsidian.md/favicon.svg |
+| Readwise | assets/brands/readwise.png | https://d34adp677peecb.cloudfront.net/static/images/favicons/favicon-32x32.8706bd85b82f.png |
+| Ableton | assets/brands/ableton.svg | https://cdn-resources.ableton.com/80bA26cPQ1hEJDFjpUKntxfqdmG3ZykO/static/images/ableton-hallmark.ef5355379032.svg |
+| Shapr3D | assets/brands/shapr3d.png | https://cdn.prod.website-files.com/5fcde6f56fdac5769934eead/69a1b5c6e91ebbaa551b6978_90e40725615f2319aad76c116adb84ec_logo-gradient.png |

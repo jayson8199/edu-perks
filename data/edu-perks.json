@@ -24,7 +24,10 @@
       "https://github.com/education/students",
       "https://github.com/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Pro 与合作伙伴学生权益",
+    "verification_route": "github",
+    "verification_note": "在 GitHub Education 申请学生资格；学校可能要求验证学校邮箱，并核验完整姓名、定位和摄像头拍摄的在读材料，按实际申请提示办理。"
   },
   {
     "id": "github-pro-student",
@@ -51,7 +54,10 @@
       "https://github.com/pricing",
       "https://docs.github.com/en/education/explore-the-benefits-of-teaching-and-learning-with-github-education/github-education-for-students/apply-to-github-education-as-a-student"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "学生期免费升级 Pro",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Education"
   },
   {
     "id": "github-copilot-student",
@@ -77,7 +83,10 @@
       "https://docs.github.com/en/copilot/get-started/plans",
       "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "学生免费 · 无限代码补全",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Education"
   },
   {
     "id": "jetbrains-student-pack",
@@ -104,7 +113,10 @@
       "https://sales.jetbrains.com/hc/en-gb/articles/207241195-Do-you-offer-free-educational-licenses-for-students-and-teachers/",
       "https://sales.jetbrains.com/hc/en-gb/articles/11557859965074-I-am-a-student-in-an-online-course-bootcamp-training-class-or-similar-program-Am-I-eligible-for-a-free-license"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "10 款 IDE 学生免费",
+    "verification_route": "mixed",
+    "verification_note": "大学邮箱 / ISIC·ITIC 学生证 / GitHub Student Developer Pack"
   },
   {
     "id": "figma-education",
@@ -131,7 +143,10 @@
       "https://www.figma.com/education/",
       "https://help.figma.com/hc/en-us/articles/360041061214-Figma-for-Education-eligibility-application-and-verification"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Professional 教育团队免费",
+    "verification_route": "unclear",
+    "verification_note": "Figma 教育身份验证（figma.com/education/apply）"
   },
   {
     "id": "notion-education",
@@ -157,7 +172,10 @@
       "https://www.notion.com/pricing",
       "https://www.notion.com/help/notion-for-education"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "教育工作区免费升级",
+    "verification_route": "school_email",
+    "verification_note": "学校邮箱（按 WHED 世界高等教育数据库识别学校），每年复验一次"
   },
   {
     "id": "cursor-students",
@@ -183,7 +201,10 @@
     "value_sources": [
       "https://cursor.com/students"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "常设学生优惠未确认",
+    "verification_route": "unclear",
+    "verification_note": "官方页未写明"
   },
   {
     "id": "azure-for-students",
@@ -208,7 +229,11 @@
     "value_sources": [
       "https://azure.microsoft.com/en-us/free/students"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "US$100 云额度",
+    "verification_route": "school_email",
+    "verification_note": "学校邮箱",
+    "free_months": 12
   },
   {
     "id": "google-ai-pro-students",
@@ -234,7 +259,11 @@
       "https://gemini.google/students/",
       "https://gemini.google/subscriptions/"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "美国学生免费1年 · 泰国不适用",
+    "verification_route": "unclear",
+    "verification_note": "Google 学生资格验证（FAQ 称每年验证）",
+    "free_months": 12
   },
   {
     "id": "google-skills-student-credits",
@@ -260,7 +289,11 @@
       "https://cloud.google.com/edu/students",
       "https://www.skills.google/subscriptions"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "200 个学习积分",
+    "verification_route": "unclear",
+    "verification_note": "官方页面申请流程（具体验证方式页面未写明）",
+    "free_months": 12
   },
   {
     "id": "aws-educate",
@@ -285,7 +318,10 @@
     "value_sources": [
       "https://aws.amazon.com/education/awseducate/"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "本来就免费 · 非学生专享",
+    "verification_route": "none",
+    "verification_note": "普通邮箱注册即可，不要求通过学生身份审核；另须符合平台年龄等条件。"
   },
   {
     "id": "apple-education-store",
@@ -311,7 +347,10 @@
       "https://www.apple.com/th-edu/store",
       "https://www.apple.com/th/apple-music/"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Music ฿79/月 · 购机教育价",
+    "verification_route": "mixed",
+    "verification_note": "购机教育优惠：通过 UNiDAYS 验证教育资格，结账前须完成验证。Apple Music 学生方案：按页面提示验证学生身份，并每年重新验证一次。"
   },
   {
     "id": "autodesk-education",
@@ -337,7 +376,11 @@
       "https://www.autodesk.com/education/edu-software/overview",
       "https://www.autodesk.com/products/fusion-360/personal"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "教育软件免费1年",
+    "verification_route": "unclear",
+    "verification_note": "Autodesk 教育身份验证（页面写明会验证学生身份，具体方式在验证流程中）",
+    "free_months": 12
   },
   {
     "id": "unity-student-plan",
@@ -363,7 +406,11 @@
       "https://unity.com/products/unity-student",
       "https://unity.com/products/unity-personal"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Pro Editor 学生免费",
+    "verification_route": "partner",
+    "verification_note": "SheerID（不需要学校邮箱，可用已有 Unity ID 和个人邮箱）",
+    "free_months": 12
   },
   {
     "id": "perplexity-education-pro",
@@ -389,7 +436,10 @@
       "https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro",
       "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Education Pro US$10/月",
+    "verification_route": "partner",
+    "verification_note": "SheerID"
   },
   {
     "id": "miro-education",
@@ -417,7 +467,10 @@
       "https://miro.com/pricing/"
     ],
     "value_checked": "2026-12-04",
-    "uncertain_reason": "官方教育落地页仍展示申请入口，但帮助中心明确当前暂停接受 Education 新申请；恢复时间未公布，不能确认现在可领取。"
+    "uncertain_reason": "官方教育落地页仍展示申请入口，但帮助中心明确当前暂停接受 Education 新申请；恢复时间未公布，不能确认现在可领取。",
+    "value_label": "暂停新申请 · 当前不可直接领",
+    "verification_route": "unclear",
+    "verification_note": "Miro 教育申请流程（页面“Apply as student”；具体验证方式页面未写明）"
   },
   {
     "id": "termius-student",
@@ -444,7 +497,10 @@
       "https://termius.com/pricing",
       "https://education.github.com/pack"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Pro / Team 学生免费",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Student Developer Pack（关联 GitHub 账号）"
   },
   {
     "id": "namecheap-education",
@@ -472,7 +528,10 @@
       "https://education.github.com/pack",
       "https://www.namecheap.com/domains/registration/cctld/me/"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": ".me 域名与 SSL 首年免费 · 待确认",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Student Developer Pack"
   },
   {
     "id": "heroku-student",
@@ -498,7 +557,11 @@
       "https://www.heroku.com/github-students/",
       "https://www.heroku.com/pricing/"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "每月 US$13 额度，共24个月",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Student Developer Pack",
+    "free_months": 24
   },
   {
     "id": "mongodb-student",
@@ -524,7 +587,10 @@
       "https://www.mongodb.com/students",
       "https://education.github.com/pack"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "US$50 云额度与认证权益",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Student Developer Pack"
   },
   {
     "id": "new-relic-student",
@@ -550,7 +616,10 @@
       "https://newrelic.com/students",
       "https://newrelic.com/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "500 GB/月与3位完整用户",
+    "verification_route": "mixed",
+    "verification_note": "GitHub Education / Platzi"
   },
   {
     "id": "deepnote-education",
@@ -578,7 +647,10 @@
       "https://deepnote.com/docs/education-faqs",
       "https://deepnote.com/docs/edu-verification"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "大部分 Team 功能教育免费",
+    "verification_route": "mixed",
+    "verification_note": "学校邮箱 / GitHub Student Developer Pack / 已有账号在 Settings → Upgrade → Education plan 申请；无学校邮箱的其他学习或公益群体需联系官方审核。"
   },
   {
     "id": "lovable-student",
@@ -604,7 +676,11 @@
       "https://lovable.dev/students",
       "https://lovable.dev/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Pro 5折 · 最长12个月",
+    "verification_route": "school_email",
+    "verification_note": "学校邮箱",
+    "discount_percent": 50
   },
   {
     "id": "elevenlabs-students",
@@ -630,7 +706,10 @@
       "https://elevenlabs.io/students",
       "https://elevenlabs.io/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Creator 3个月 / Reader 1年",
+    "verification_route": "mixed",
+    "verification_note": "学生身份验证（Creator 计划）/ 院校邮箱（ElevenReader）"
   },
   {
     "id": "linear-education",
@@ -656,7 +735,11 @@
       "https://linear.app/docs/billing-and-plans",
       "https://linear.app/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "教育项目免费1年",
+    "verification_route": "school_email",
+    "verification_note": "用 .edu 邮箱发邮件给 support@linear.app 人工申请",
+    "free_months": 12
   },
   {
     "id": "framer-student",
@@ -683,7 +766,10 @@
       "https://www.framer.com/education/students/",
       "https://www.framer.com/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "暂停新申请 · 优惠待核实",
+    "verification_route": "unclear",
+    "verification_note": "Framer 学生折扣申请（约 5 个工作日审核）"
   },
   {
     "id": "adobe-creative-cloud-student",
@@ -709,7 +795,10 @@
       "https://www.adobe.com/th_en/creativecloud/buy/students.html",
       "https://www.adobe.com/express/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "泰区学生价以结账为准",
+    "verification_route": "mixed",
+    "verification_note": "Adobe 结账时验证：学校邮箱，或学生证、课表、成绩单、院校出具的在读文件"
   },
   {
     "id": "evernote-student",
@@ -735,7 +824,11 @@
       "https://evernote.com/unidays",
       "https://evernote.com/compare-plans"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Advanced 首年6折",
+    "verification_route": "partner",
+    "verification_note": "UNiDAYS",
+    "discount_percent": 40
   },
   {
     "id": "gitkraken-student",
@@ -761,7 +854,11 @@
       "https://www.gitkraken.com/github-student-developer-pack-bundle",
       "https://www.gitkraken.com/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "先免费6个月，之后学生折扣",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证，获得 GitHub Student Developer Pack 资格；再用同一 GitHub 账号登录 GitKraken，或关联现有 GitKraken 账号，兑换学生优惠。",
+    "free_months": 6
   },
   {
     "id": "microsoft-365-student",
@@ -789,7 +886,10 @@
       "https://www.microsoft.com/en-us/microsoft-365/college-student-pricing",
       "https://support.microsoft.com/en-gb/accounts-billing/subscriptions/what-s-the-difference-between-a-microsoft-365-subscription-and-free-web-apps?nochrome=true"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "学生优惠价待确认",
+    "verification_route": "unclear",
+    "verification_note": "Microsoft 教育资格检查（页面未写具体方式）"
   },
   {
     "id": "tower-student",
@@ -815,7 +915,11 @@
       "https://www.git-tower.com/students/github",
       "https://www.git-tower.com/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "Pro 免费6个月",
+    "verification_route": "mixed",
+    "verification_note": "学校邮箱 / GitHub Student Developer Pack",
+    "free_months": 6
   },
   {
     "id": "appwrite-education",
@@ -841,7 +945,11 @@
       "https://appwrite.io/education",
       "https://appwrite.io/pricing"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "教育 Pro 免费6个月",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证；GitHub Student Developer Pack（自动验证）",
+    "free_months": 6
   },
   {
     "id": "1password-student",
@@ -867,6 +975,289 @@
       "https://1password.com/developers/students",
       "https://1password.com/pricing/personal"
     ],
-    "value_checked": "2026-12-04"
+    "value_checked": "2026-12-04",
+    "value_label": "免费2年 · 一次兑换",
+    "verification_route": "github",
+    "verification_note": "先通过 GitHub Education 学生验证，获得 GitHub Student Developer Pack 资格；再到 1Password 官方学生页面点击“Sign in with GitHub”，用同一 GitHub 账号登录兑换。",
+    "free_months": 24
+  },
+  {
+    "id": "spotify-premium-student-thailand",
+    "name": "Spotify Premium Student（泰国学生月费）",
+    "category": "生活订阅",
+    "vendor": "Spotify",
+    "benefit": "符合资格的学生以 ฿79/月使用 Premium，包含无广告音乐、离线收听等；当前泰区普通 Individual 常规月费为 ฿149。",
+    "eligibility": "就读认可高等院校、符合年龄要求并通过 SheerID 验证；学校须列于验证表单，学生优惠最多4年。",
+    "verify_method": "SheerID 验证：登录院校门户，或上传在读证明；每12个月重新验证。",
+    "official_url": "https://www.spotify.com/th-en/student/",
+    "price_after": "学生常规月费 ฿79；资格结束或未续验后自动转 Premium Individual，当前 ฿149/月。最终以泰区结账和账单页为准。",
+    "thailand": "yes",
+    "thailand_note": "[官方明示] Spotify 泰国学生页（th-en）直接显示泰铢学生月费；留学生需使账号地区与就读地一致，并使用当地发行的付款方式。",
+    "school_email_only": false,
+    "notes": "普通 Premium 新用户促销也存在；本条力度取学生持续月费，不将首次2个月 ฿79 的付费促销计为免费月数。泰文页写18岁以上，英文页写 above the age of 18，边界年龄以官方验证结果为准；不支持手机话费或第三方代扣。 月省 ฿70 按同周期常规 Individual ฿149 减学生 ฿79 计算，不含首次促销。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "Spotify 有普通免费服务；普通 Premium Individual 常规价为 ฿149/月，首次促销另计。",
+    "student_extra": "通过学生资格验证后 Premium 常规月费降至 ฿79；价值来自持续学生定价。",
+    "free_duration": "没有学生专属免费月数；学生折扣最多4年，每12个月续验。",
+    "value_sources": [
+      "https://www.spotify.com/th-en/student/",
+      "https://www.spotify.com/th-en/premium/",
+      "https://support.spotify.com/th-en/article/premium-student/"
+    ],
+    "value_checked": "2026-12-04",
+    "value_label": "学生 ฿79/月 · 每月比常规价少 ฿70",
+    "verification_route": "partner",
+    "verification_note": "在 Spotify 学生页进入 SheerID，选择院校并按要求登录校方门户或提交在读证明，通过后回 Spotify 激活学生付费方案。"
+  },
+  {
+    "id": "youtube-premium-student-thailand",
+    "name": "YouTube Premium 学生方案（泰国可用）",
+    "category": "生活订阅",
+    "vendor": "YouTube",
+    "benefit": "符合资格的学生以优惠价格购买 YouTube Premium，享有普通 Premium 相同权益，包括无广告视频、离线下载、后台播放和 YouTube Music Premium。",
+    "eligibility": "就读提供学生方案地区的高等院校，院校须获 SheerID 认可，并通过学生身份验证；最多连续4年，每年重新验证。",
+    "verify_method": "SheerID 学生资格验证；未能即时通过时需按提示上传证明文件。",
+    "official_url": "https://www.youtube.com/premium/student/inapp",
+    "price_after": "学生月费及恢复普通会员后的价格以泰区结账页为准；资格结束且继续订阅时会自动转全价会员。",
+    "thailand": "yes",
+    "thailand_note": "[官方明示] YouTube 官方学生方案可用地区名单明确列出 Thailand；院校是否符合资格仍以 SheerID 表单为准。",
+    "school_email_only": false,
+    "notes": "本条不写未经官方公开页确认的泰铢月费或折扣百分比，也不把新会员试用计入学生专属免费月数；已有 YouTube 付费订阅者按官方说明先取消原方案再申请学生方案。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "普通用户可使用含广告的 YouTube；普通 Premium 是付费会员，其权益本身并非学生独享。",
+    "student_extra": "学生验证后以优惠价取得与对应 Premium 会员相同的权益。",
+    "free_duration": "无已核实的学生专属固定免费期；学生优惠最多连续4年，须每年续验。",
+    "value_sources": [
+      "https://support.google.com/youtube/answer/9158808?hl=en",
+      "https://support.google.com/youtube/answer/9169274?hl=en",
+      "https://support.google.com/youtube/answer/6308116?hl=en"
+    ],
+    "value_checked": "2026-12-04",
+    "value_label": "学生优惠月费",
+    "verification_route": "partner",
+    "verification_note": "从学生方案入口进入 SheerID，选择名单中的院校并完成资格验证，必要时上传在读文件，通过后返回 YouTube 确认泰区月费并订阅。"
+  },
+  {
+    "id": "bts-student-rabbit",
+    "name": "BTS Student Rabbit（曼谷学生票价）",
+    "category": "出行",
+    "vendor": "BTS SkyTrain",
+    "benefit": "符合条件的学生可使用 Student Rabbit 按学生票价乘坐 BTS SkyTrain；具体金额取决于起终点及适用线路，不设统一折扣百分比。",
+    "eligibility": "年龄不超过23岁的学生，持符合条件的 Student Rabbit；须按要求出示学生证与身份证明。",
+    "verify_method": "BTS 票务人员核验学生证及 Citizen ID 所示年龄，具体办卡材料以票务窗口要求为准。",
+    "official_url": "https://www.bts.co.th/eng/tickets/ticket-conditions.html",
+    "price_after": "学生票价按官方起终点票价表扣费；不再符合资格时须使用普通票种。办卡、充值及出行费用以 BTS 窗口和现行票价表为准。",
+    "thailand": "yes",
+    "thailand_note": "[官方明示] 曼谷 BTS 官方规定学生 Rabbit 的年龄及证件要求，并发布专用学生票价表；未据此保证所有外国院校学生均可办理，外国学生应向官方窗口核对材料。",
+    "school_email_only": false,
+    "notes": "不把普通 Rabbit 储值功能或面向大众的行程包当作学生权益；不同线路、延长线及套餐条件可能不同，本条不推算统一百分比。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "普通乘客可购普通单程票或 Adult Rabbit，按适用普通票价支付。",
+    "student_extra": "通过年龄与学生身份核验后，可使用专用 Student Rabbit 学生票价。",
+    "free_duration": "不是免费乘车；学生资格及年龄符合条件期间使用，票价与政策以 BTS 现行公告为准。",
+    "value_sources": [
+      "https://www.bts.co.th/eng/tickets/ticket-conditions.html",
+      "https://www.bts.co.th/files/uploads/tickets/pdf/fare_matrix_Eff.1Nov25_Student.pdf",
+      "https://www.bts.co.th/eng/tickets/ticket-rabbit-issuing.html"
+    ],
+    "value_checked": "2026-12-04",
+    "value_label": "BTS 学生票价",
+    "verification_route": "document",
+    "verification_note": "前往 BTS 票务窗口申请 Student Rabbit，出示学生证与官方要求的身份证明核验年龄，乘车时随身携带证件以备查验。"
+  },
+  {
+    "id": "mrt-emv-student-thailand",
+    "name": "MRT EMV Student Card（曼谷学生票价9折）",
+    "category": "出行",
+    "vendor": "BEM / Bangkok MRT",
+    "benefit": "不超过23岁的学生使用 MRT EMV Student Card，可在官方适用的 MRT 蓝线、紫线旅程享普通票价减免10%，实际票价按路线及取整规则计算。",
+    "eligibility": "年龄不超过23岁的学生；须持学生票种，并在要求时出示学生证及身份证明。",
+    "verify_method": "票务窗口核验学生证与年龄身份证明；MRT EMV 的开户激活另需按官方流程完成身份验证。",
+    "official_url": "https://metro.bemplc.co.th/Ticket-Token?ty=8",
+    "price_after": "按里程扣学生票价，普通价减免10%；当前官方页列首次购卡 ฿250（含 ฿100 储值及 ฿150 发卡费），以窗口和现行规则为准。",
+    "thailand": "yes",
+    "thailand_note": "[官方明示] 曼谷 MRT 运营方 BEM 官方页明确列出 MRT EMV 学生卡、适用蓝线/紫线及10%减免；身份注册页面允许外国人使用护照，但外国院校学生资格仍应由官方核验。",
+    "school_email_only": false,
+    "notes": "官方 FAQ 中紫线/红线每日票价封顶措施标示有效期至2026-11-30，核验日已过期，本条不承诺该封顶优惠；不将此学生折扣扩展到其他线路或普通银行卡。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "普通 Adult Card 按距离支付普通票价；使用电子储值本身并非学生专属福利。",
+    "student_extra": "符合学生及年龄资格并使用学生票种，每次适用旅程获得普通票价10%减免。",
+    "free_duration": "不是免费乘车；学生资格与年龄符合条件时适用，政策可按官方公告调整。",
+    "value_sources": [
+      "https://metro.bemplc.co.th/Ticket-Token?ty=8",
+      "https://metro.bemplc.co.th/MRTEMV-Contactless",
+      "https://metro.bemplc.co.th/FAQs-Card?lang=en"
+    ],
+    "value_checked": "2026-12-04",
+    "discount_percent": 10,
+    "value_label": "MRT 学生9折",
+    "verification_route": "document",
+    "verification_note": "到 MRT 官方票务窗口以学生证及身份证明申请学生卡，并按 Bangkok MRT 的 MRT EMV 流程完成身份验证和开卡，乘车时备妥学生证供核验。"
+  },
+  {
+    "id": "sketch-education",
+    "name": "Sketch 教育计划（学生免费一年）",
+    "category": "设计",
+    "vendor": "Sketch",
+    "benefit": "符合资格的学生可免费获得一年 Sketch Education Workspace：1 个 Editor 席位、50 GB 存储及 Mac app 访问，用于设计、原型和协作；仍符合资格可重新申请续期。",
+    "eligibility": "年满16岁，在高中、学院、大学或至少2个月的网课就读；课程费用需不低于 Sketch 常规费用；自学、居家自学和初创企业不适用，使用须属于学业或教学课程。",
+    "verify_method": "Sketch 官方申请表上传带有效期的学生证或在读证明等文件，人工审核通常2–3个工作日。",
+    "official_url": "https://www.sketch.com/education/",
+    "price_after": "一年后可重新申请教育资格；未获续期且继续编辑需购买付费方案，当前 Standard 年付折算US$12/Editor/月，实际金额以地区和结账为准。",
+    "thailand": "unclear",
+    "thailand_note": "官方教育页未列国家名单，也未明确提到泰国；申请表有 Country 字段，但不能由此推定泰国一定获批。",
+    "school_email_only": false,
+    "notes": "设计编辑需要兼容的 Mac，当前 Mac app 要求 macOS 15或更新；教育计划不支持SSO账号，需先拥有Workspace；不需信用卡，普通30天试用与学生一年许可分开计算。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_free",
+    "regular_access": "普通用户可无需信用卡试用30天；长期编辑需付费订阅或Mac-only许可，免费的Viewer可浏览、评论和检查文档。",
+    "student_extra": "通过教育审核后免费获得1个Editor席位和50 GB Workspace，并可使用Mac app一年，超出普通30天试用。",
+    "free_duration": "每次免费1年；仍符合资格可重新提交申请，由Sketch审核续期。",
+    "value_sources": [
+      "https://www.sketch.com/education/",
+      "https://www.sketch.com/store/education/",
+      "https://www.sketch.com/pricing/"
+    ],
+    "value_checked": "2026-12-04",
+    "free_months": 12,
+    "value_label": "免费1年Editor",
+    "verification_route": "document",
+    "verification_note": "先建立非SSO账号及自有Workspace，再在教育申请表上传有效学生证或在读证明，等待通常2–3个工作日的审核。"
+  },
+  {
+    "id": "obsidian-education",
+    "name": "Obsidian Sync / Publish 学生6折",
+    "category": "生产力",
+    "vendor": "Obsidian",
+    "benefit": "学生和教育机构教职员工可享Obsidian Sync与Publish附加服务减免40%（实付原价60%）；Obsidian笔记应用本身已向所有人免费。",
+    "eligibility": "大学、高中等教育机构的学生或教职员工一般符合资格；须通过教育邮箱或向支持团队提交在读材料验证。",
+    "verify_method": "账号Billing → Discount申请并验证教育邮箱；无学校邮箱可向Obsidian支持提交学生证或成绩单等证明。",
+    "official_url": "https://obsidian.md/help/discounts",
+    "price_after": "这是付费附加服务折扣；当前未折扣起价为Sync年付折算US$4/月（月付US$5）、Publish年付折算US$8/站点/月（月付US$10）；折扣到期需续验，实际价格以账号账单为准。",
+    "thailand": "unclear",
+    "thailand_note": "官方教育折扣说明未列国家名单，也未明确提到泰国。",
+    "school_email_only": false,
+    "notes": "教育折扣不能与early bird早鸟价格叠加；到期日显示在账号Billing → Discount，官方会在到期前一周提醒，仍符合资格可按原流程续验。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "Obsidian本地笔记应用已免费且无需注册，商业使用也不强制购买许可；官方Sync跨设备同步与Publish网站发布是另付费的附加服务。",
+    "student_extra": "教育验证后以常规价6折订阅Sync或Publish；折扣不覆盖Catalyst支持者许可或其他产品。",
+    "free_duration": "没有学生专属免费期；官方未公布统一折扣总期限，按账号显示的到期日续验。",
+    "value_sources": [
+      "https://obsidian.md/help/discounts",
+      "https://obsidian.md/pricing"
+    ],
+    "value_checked": "2026-12-04",
+    "discount_percent": 40,
+    "value_label": "Sync / Publish 6折",
+    "verification_route": "mixed",
+    "verification_note": "在账号Billing → Discount提交并验证教育邮箱；学校不发邮箱时向支持团队提交学生证或成绩单和Obsidian账号邮箱。"
+  },
+  {
+    "id": "readwise-student",
+    "name": "Readwise 学术5折",
+    "category": "生产力",
+    "vendor": "Readwise",
+    "benefit": "学生及学术、教育人员可享Readwise订阅减免50%（实付原价50%），官方说明月付和年付均可申请；Full Readwise包含Reader与Highlights。",
+    "eligibility": "学生或其他学术、教育人员，需提供学生证照片或教育邮箱等学术身份证明。",
+    "verify_method": "先创建Readwise账号，再向hello@readwise.io发送学术身份证明，由支持团队将5折应用到账号。",
+    "official_url": "https://docs.readwise.io/faqs/subscription",
+    "price_after": "没有学生专属免费期；Full Readwise常规年付折算US$9.99/月，学生实付金额以折扣获批后的网页结账为准；官方未写统一折扣到期或复验周期。",
+    "thailand": "unclear",
+    "thailand_note": "官方学术折扣FAQ未列国家名单，也未明确提到泰国；不能把另列的地区购买力折扣直接算作泰国学生适用保证。",
+    "school_email_only": false,
+    "notes": "必须通过Readwise网站订阅，Apple/iOS内购不能套用；已订阅者可提交证明，由支持团队按政策部分退款并将折扣用于后续账单。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "所有新用户已有30天免费试用；试用结束后没有长期Free计划，邀请奖励也不是学生专属优惠。",
+    "student_extra": "教育身份获批后可按5折购买网页订阅，覆盖月付和年付；Full方案可继续使用Reader稍后读和Highlights复习功能。",
+    "free_duration": "没有额外学生免费期；通用30天试用不计为学生权益，学术优惠为付费订阅5折。",
+    "value_sources": [
+      "https://docs.readwise.io/faqs/subscription",
+      "https://readwise.io/pricing",
+      "https://readwise.io/read/"
+    ],
+    "value_checked": "2026-12-04",
+    "discount_percent": 50,
+    "value_label": "网页订阅5折",
+    "verification_route": "mixed",
+    "verification_note": "注册账号后向hello@readwise.io发送学生证照片或教育邮箱等证明，待折扣加入账号后通过Readwise网站订阅。"
+  },
+  {
+    "id": "ableton-live-education",
+    "name": "Ableton Live 教育5折",
+    "category": "音乐/音频",
+    "vendor": "Ableton",
+    "benefit": "符合资格的学生和教师购买全新Ableton Live Intro、Standard或Suite许可可减免50%（实付约5折）；教育版与相应常规版功能相同，购入后毕业仍可继续使用。",
+    "eligibility": "年满18岁或达到当地法定年龄的全日制学生；非全日制需每周至少20小时或课程持续至少12个月；未成年学生可由家长代购；可随时取消的月度订阅课程不符合资格。",
+    "verify_method": "先以教育价下单，再在Ableton账号上传有效学生证、在读证明、成绩单或课表，通常1个工作日完成验证后激活。",
+    "official_url": "https://www.ableton.com/en/shop/education/",
+    "price_after": "一次买断可长期使用所购版本，没有必须续费的学生订阅；当前页面USD参考价Intro 49、Standard 174、Suite 374，地区最终价以结账为准；未来版本升级另计，升级无额外教育折扣。",
+    "thailand": "unclear",
+    "thailand_note": "官方教育商店和资格FAQ未列泰国明示；售价会随居住国家变化，不能把USD页面价直接视为泰区结账价格。",
+    "school_email_only": false,
+    "notes": "教育折扣仅适用于新许可，不能叠加其他折扣；Push/Move硬件本身和单独附加产品不享此学生折扣。当前Live 12 EDU活动含发布时免费升至对应Live 13版本，官方预计2027年初发布；Suite另有12期rent-to-own付清取得许可的选项。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_discount",
+    "regular_access": "所有人可免费试用Live Suite 30天；到期后可打开已有工程，但不能保存或导出，长期使用需购买许可。",
+    "student_extra": "以常规新许可价格约5折取得同等功能的Live许可，学生身份只在购买时核验，毕业不影响继续使用所购版本。",
+    "free_duration": "没有学生专属免费期；优惠是付费购买新许可减免50%，普通30天试用不算学生免费。",
+    "value_sources": [
+      "https://www.ableton.com/en/shop/education/",
+      "https://help.ableton.com/hc/en-us/articles/206431524-Eligibility-requirements-for-educational-licenses",
+      "https://help.ableton.com/hc/en-us/articles/207333230-EDU-License-FAQ",
+      "https://www.ableton.com/en/trial/"
+    ],
+    "value_checked": "2026-12-04",
+    "discount_percent": 50,
+    "value_label": "新许可5折",
+    "verification_route": "document",
+    "verification_note": "在官方教育商店下单后，登录Ableton账号上传带有效期或当前学期信息的学生证、在读证明或成绩单，审核通过后激活许可。"
+  },
+  {
+    "id": "shapr3d-education",
+    "name": "Shapr3D 教育许可（免费一年）",
+    "category": "游戏/3D",
+    "vendor": "Shapr3D",
+    "benefit": "在开放地区，符合条件的学生和教育人员可免费申请一年Shapr3D教育许可，获得教育版Pro高级建模能力、无限项目和导出；不含团队协作和优先技术支持，仅可用于非商业教育用途。",
+    "eligibility": "认可院校的在读学生、教师或教职员工，须有有效学校域名邮箱、带有效期的学校证件及当前在读/任职证明；院校白名单用户可免上传材料。",
+    "verify_method": "用院校邮箱注册并验证账号，在官方定价页选择Free for Students and Educators，填写EDU申请并上传学校证件和在读证明；白名单院校可免材料。",
+    "official_url": "https://www.shapr3d.com/education",
+    "price_after": "每年仍符合资格且所在地继续开放时可免费续；不能续期可回到Free（最多2个项目），如需保留完整付费功能则按当前地区和方案结账；普通付费试用会另行扣费，申请EDU前应先取消已有订阅试用。",
+    "thailand": "unclear",
+    "thailand_note": "官方明确只在部分国家开放；2026-11-02更新的FAQ说部分地区因重组暂停，未公布受影响国家名单，也未明确泰国；资格取决于申请时当前位置，需在官方定价页查看是否显示EDU选项。",
+    "school_email_only": true,
+    "notes": "仅限教育和非商业用途，商业或专业工作禁止使用；官方可因滥用撤销许可。常规审核约3–4个工作日，白名单院校通常1个工作日；免费计划名称已改为Free，官网教育页仍称教育版Pro，勿据此承诺所有商业方案新功能。",
+    "status": "verified",
+    "last_checked": "2026-12-04",
+    "offer_kind": "student_free",
+    "regular_access": "普通Free计划已提供基础建模、最多2个项目、基础质量STL/3MF导出和每月20次生成渲染；无需学生身份。",
+    "student_extra": "教育验证后解除2项目限制，获得教育版高级建模与无限项目/导出；团队协作、优先支持及部分商业功能不包含。",
+    "free_duration": "每次1年（365天）；仍在认可院校且所在地开放时可续，无法续期时不会获准延长到毕业。",
+    "value_sources": [
+      "https://www.shapr3d.com/education",
+      "https://support.shapr3d.com/hc/en-us/sections/12720299306652-EDU-license",
+      "https://support.shapr3d.com/hc/en-us/articles/12720247715868-Educational-license-eligibility",
+      "https://support.shapr3d.com/hc/en-us/articles/12720294812828-Apply-for-an-Educational-license",
+      "https://support.shapr3d.com/hc/en-us/articles/12720283232284-EDU-license-FAQ",
+      "https://www.shapr3d.com/pricing"
+    ],
+    "value_checked": "2026-12-04",
+    "free_months": 12,
+    "value_label": "教育版免费1年",
+    "verification_route": "mixed",
+    "verification_note": "先在当前所在地的定价页确认EDU入口，用院校邮箱注册验证后提交学校证件和在读证明；白名单院校可免上传材料。"
   }
 ]

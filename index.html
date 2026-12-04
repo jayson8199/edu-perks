@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="学生与教育优惠搜索，权益和资格以厂商官方页面为准。">
+  <meta name="description" content="查找学习、软件订阅与生活中的学生优惠，对比能领什么、省多少、怎么验证；权益和资格以官方页面为准。">
   <title>学生优惠工具箱 · Edu Perks</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233c41b8'/%3E%3Cpath d='M20 18h26v7H28v6h15v6H28v7h18v7H20z' fill='white'/%3E%3Ccircle cx='49' cy='15' r='6' fill='%23c4f36b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261204-value1">
-  <script src="data/data.js?v=20261204-value1" defer></script>
-  <script src="js/brands.js?v=20261204-value1" defer></script>
-  <script src="js/app.js?v=20261204-value1" defer></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css?v=20261204-expand2">
+  <script src="data/data.js?v=20261204-expand2" defer></script>
+  <script src="js/brands.js?v=20261204-expand2" defer></script>
+  <script src="js/app.js?v=20261204-expand2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到搜索与结果</a>
@@ -29,22 +30,23 @@
     <noscript><div class="error-banner">请在浏览器中启用 JavaScript，以读取数据并使用搜索筛选。</div></noscript>
     <section class="page-heading" aria-labelledby="page-title">
       <div class="heading-copy">
-        <p class="eyebrow">给学生的工具清单</p>
+        <p class="eyebrow">学习 · 软件订阅 · 学生生活</p>
         <h1 id="page-title">学生优惠工具箱<span class="heading-period" aria-hidden="true">.</span></h1>
-        <p class="page-description">先看普通账号能用什么，再看学生额外获得什么。<br class="desktop-break">免费多久、之后多少钱，一起查清楚。</p>
+        <p class="page-purpose">能领什么 / 省多少 / 怎么验证</p>
+        <p class="page-description">从学习、软件订阅到生活项目，<br class="desktop-break">先比较普通权益与学生额外权益。</p>
       </div>
       <dl class="overview-stats" aria-label="目录概览">
         <div><dt>条收录信息</dt><dd id="total-perks">—</dd></div>
-        <div><dt>个工具分类</dt><dd id="category-count">—</dd></div>
+        <div><dt>个权益分类</dt><dd id="category-count">—</dd></div>
         <div class="stat-thailand"><dt>项泰国可用</dt><dd id="thailand-count">—</dd></div>
       </dl>
     </section>
     <section class="filter-panel" aria-labelledby="filter-heading">
       <h2 id="filter-heading" class="visually-hidden">搜索与筛选优惠</h2>
-      <label class="search-label" for="search-input">想找什么工具？</label>
+      <label class="search-label" for="search-input">想找什么学生优惠？</label>
       <div class="search-field">
         <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.8 4.8"></path></svg>
-        <input id="search-input" type="search" placeholder="搜索 GitHub、设计、免费…" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+        <input id="search-input" type="search" placeholder="搜索名称、学习、订阅、生活…" autocomplete="off" spellcheck="false" aria-describedby="search-help">
         <span class="search-hint" aria-hidden="true">搜名称 / 厂商 / 权益</span>
       </div>
       <p id="search-help" class="search-help">支持中英文；多个词用空格分开，需同时匹配。</p>
@@ -54,6 +56,31 @@
           <select id="category-filter"><option value="">全部分类</option></select>
         </div>
         <div class="filter-field">
+          <label for="offer-kind-filter">权益类型</label>
+          <select id="offer-kind-filter">
+            <option value="">全部权益类型</option>
+            <option value="student_free">学生免费</option>
+            <option value="limited_free">限时免费</option>
+            <option value="student_discount">学生折扣</option>
+            <option value="bundle">权益合集</option>
+            <option value="public_free">普通免费资源</option>
+            <option value="unconfirmed">待核实优惠</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="verification-filter">领取方式</label>
+          <select id="verification-filter">
+            <option value="">全部领取方式</option>
+            <option value="school_email">学校邮箱</option>
+            <option value="github">GitHub学生认证</option>
+            <option value="partner">第三方学生认证</option>
+            <option value="document">在读材料</option>
+            <option value="mixed">多种方式</option>
+            <option value="none">无需学生验证</option>
+            <option value="unclear">待核实</option>
+          </select>
+        </div>
+        <div class="filter-field">
           <label for="thailand-filter">泰国适用情况</label>
           <select id="thailand-filter">
             <option value="">全部适用情况</option><option value="yes">泰国可用</option><option value="no">泰国不可用</option><option value="unclear">不明</option>
@@ -61,9 +88,10 @@
         </div>
         <div class="filter-field">
           <label for="sort-select">结果排序</label>
-          <select id="sort-select"><option value="data">默认顺序</option><option value="name">按名称</option><option value="thailand">泰国可用优先</option></select>
+          <select id="sort-select" aria-describedby="comparison-help"><option value="data">默认顺序</option><option value="name">按名称</option><option value="thailand">泰国可用优先</option><option value="value">免费权益优先</option><option value="discount">已确认折扣优先</option><option value="duration">免费 / 额度期较长优先</option></select>
         </div>
       </div>
+      <p id="comparison-help" class="comparison-help">折扣比例按同一产品的官方普通价与学生价对比；不同币种的金额不合并比较。免费 / 额度期按明确的单次免费或额度有效期排序，可续期权益另看详情。缺少可核实数据的项目不会排在对应排序前列。</p>
       <div class="filter-bottom">
         <div class="toggle-filters">
           <label class="toggle-label" for="email-only"><input id="email-only" type="checkbox"><span>只看仅认学校邮箱的</span></label>
