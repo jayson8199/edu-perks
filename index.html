@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="学生与教育优惠搜索，权益和资格以厂商官方页面为准。">
+  <title>学生优惠搜索 · Jayson</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23145442'/%3E%3Cpath d='M19 17h28v7H27v6h17v7H27v7h20v7H19z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到搜索与结果</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="学生优惠索引，回到首页">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>学生优惠索引</span>
+      </a>
+      <span class="local-label">Jayson 的优惠整理</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    <noscript><div class="error-banner">请在浏览器中启用 JavaScript，以读取本地数据并使用搜索筛选。</div></noscript>
+
+    <section class="page-heading" aria-labelledby="page-title">
+      <p class="eyebrow">学生身份 · 工具与软件</p>
+      <h1 id="page-title">学生优惠搜索</h1>
+      <p class="page-description">按工具、资格和泰国适用情况查找优惠，申请前请核对官方页面。</p>
+    </section>
+
+    <section class="filter-panel" aria-labelledby="filter-heading">
+      <h2 id="filter-heading" class="visually-hidden">搜索与筛选优惠</h2>
+      <label class="search-label" for="search-input">搜索优惠</label>
+      <div class="search-field">
+        <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.8 4.8"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索名称、厂商、优惠内容或备注" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+      </div>
+      <p id="search-help" class="search-help">支持中英文；用空格分开多个词，结果需同时匹配所有词。</p>
+
+      <div class="select-filters">
+        <div class="filter-field">
+          <label for="category-filter">优惠分类</label>
+          <select id="category-filter"><option value="">全部分类</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="thailand-filter">泰国适用情况</label>
+          <select id="thailand-filter">
+            <option value="">全部</option>
+            <option value="yes">泰国可用</option>
+            <option value="no">泰国不可用</option>
+            <option value="unclear">不明</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="sort-select">结果排序</label>
+          <select id="sort-select">
+            <option value="data">默认顺序</option>
+            <option value="name">按名称</option>
+            <option value="thailand">泰国可用优先</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bottom">
+        <div class="toggle-filters">
+          <label class="toggle-label" for="email-only"><input id="email-only" type="checkbox"><span>只看仅认学校邮箱的</span></label>
+          <label class="toggle-label" for="show-uncertain"><input id="show-uncertain" type="checkbox" checked><span>显示存疑条目</span></label>
+        </div>
+        <button id="clear-filters" class="text-button" type="button">清除筛选</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="results-toolbar">
+        <div class="results-heading-group">
+          <h2 id="results-heading">优惠列表</h2>
+          <p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在读取本地数据</p>
+        </div>
+        <span id="data-source" class="data-source"></span>
+      </div>
+
+      <p id="loading-indicator" class="loading-indicator">正在加载优惠，请稍候…</p>
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.8 4.8M8 10.7h5.4"></path></svg>
+        <h3>没有找到匹配的优惠</h3>
+        <p>试试更短的关键词，或清除筛选后重新查找。</p>
+        <button id="empty-reset" class="primary-button" type="button">清除筛选</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p id="footer-statement"></p>
+      <span class="footer-local">官方信息整理 · 仅供个人使用</span>
+    </div>
+  </footer>
+</body>
+</html>

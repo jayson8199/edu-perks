@@ -1,0 +1,17 @@
+# 学生优惠搜索
+
+中文纯静态学生优惠检索网站，使用 HTML、CSS 和原生 JavaScript。初始数据由 Grok Bot 整理，优惠、价格与申请资格以厂商官方页面为准。
+
+## 使用
+
+支持关键词、分类、泰国适用情况、学校邮箱和存疑状态筛选。页面自动加载的资源均来自本站，官方链接由访客点击后另开页面。
+
+可通过 GitHub Pages 托管。仓库：https://github.com/jayson8199/edu-perks 。
+
+## 修改数据
+
+维护 `data/edu-perks.json` 后运行 `python tools/make-data-js.py`，再一同提交 JSON 和生成的 data.js。双击 index.html 可通过 data.js 使用，HTTP 模式优先读取 JSON。
+
+## 每周核对
+
+每周官方核对由 Codex 任务执行，核验后的数据更新至本仓库；GitHub Pages 负责展示已发布的数据。任务按实际启用状态运行，执行时本机项目与网络需可用。
