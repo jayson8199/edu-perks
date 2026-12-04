@@ -24,9 +24,9 @@
   };
 
   const thailandLabels = {
-    yes: '̩������',
-    no: '̩��������',
-    unclear: '̩�����ò���',
+    yes: '泰国可用',
+    no: '泰国不可用',
+    unclear: '泰国适用不明',
   };
   const thailandPriority = { yes: 0, unclear: 1, no: 2 };
   const searchableFields = ['name', 'vendor', 'benefit', 'notes'];
@@ -46,47 +46,47 @@
 
   function officialUrl(value) {
     if (typeof value !== 'string' || !value.startsWith('https://')) {
-      throw new Error('�ٷ����ӱ����� https:// ��ͷ��');
+      throw new Error('官方链接必须以 https:// 开头。');
     }
     const parsed = new URL(value);
     if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) {
-      throw new Error('�ٷ����Ӹ�ʽ����ȷ��');
+      throw new Error('官方链接格式不正确。');
     }
     return parsed;
   }
 
   function validateData(data) {
-    if (!Array.isArray(data)) throw new Error('����ӦΪ JSON ���顣');
+    if (!Array.isArray(data)) throw new Error('数据应为 JSON 数组。');
     const ids = new Set();
     data.forEach((offer, index) => {
-      const position = `�� ${index + 1} ������`;
+      const position = `第 ${index + 1} 条数据`;
       if (!offer || typeof offer !== 'object' || Array.isArray(offer)) {
-        throw new Error(`${position}ӦΪ����`);
+        throw new Error(`${position}应为对象。`);
       }
       for (const field of textFields) {
         if (typeof offer[field] !== 'string' || (field !== 'notes' && !offer[field].trim())) {
-          throw new Error(`${position}�� ${field} �ֶ�ȱʧ���ʽ����ȷ��`);
+          throw new Error(`${position}的 ${field} 字段缺失或格式不正确。`);
         }
       }
-      if (ids.has(offer.id)) throw new Error(`${position}�� id �ظ���`);
+      if (ids.has(offer.id)) throw new Error(`${position}的 id 重复。`);
       ids.add(offer.id);
       if (!Object.hasOwn(thailandLabels, offer.thailand)) {
-        throw new Error(`${position}�� thailand ����Ϊ yes��no �� unclear��`);
+        throw new Error(`${position}的 thailand 必须为 yes、no 或 unclear。`);
       }
       if (typeof offer.school_email_only !== 'boolean') {
-        throw new Error(`${position}�� school_email_only ����Ϊ����ֵ��`);
+        throw new Error(`${position}的 school_email_only 必须为布尔值。`);
       }
       if (!['verified', 'uncertain'].includes(offer.status)) {
-        throw new Error(`${position}�� status ����Ϊ verified �� uncertain��`);
+        throw new Error(`${position}的 status 必须为 verified 或 uncertain。`);
       }
       if (offer.status === 'uncertain' &&
           (typeof offer.uncertain_reason !== 'string' || !offer.uncertain_reason.trim())) {
-        throw new Error(`${position}ȱ�ٴ���ԭ�� uncertain_reason��`);
+        throw new Error(`${position}缺少存疑原因 uncertain_reason。`);
       }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(offer.last_checked) ||
           Number.isNaN(Date.parse(offer.last_checked)) ||
           new Date(offer.last_checked).toISOString().slice(0, 10) !== offer.last_checked) {
-        throw new Error(`${position}�� last_checked ����Ϊ��Ч�� YYYY-MM-DD ���ڡ�`);
+        throw new Error(`${position}的 last_checked 必须为有效的 YYYY-MM-DD 日期。`);
       }
       officialUrl(offer.official_url);
     });
@@ -96,12 +96,12 @@
   async function loadData() {
     const failures = [];
     const tryInline = () => {
-      if (!Object.hasOwn(window, 'EDU_PERKS')) throw new Error('δ�ҵ� data/data.js��');
+      if (!Object.hasOwn(window, 'EDU_PERKS')) throw new Error('未找到 data/data.js。');
       return { data: validateData(window.EDU_PERKS), source: 'data.js' };
     };
     const tryJson = async () => {
       const response = await fetch('data/edu-perks.json', { cache: 'no-store' });
-      if (!response.ok) throw new Error(`JSON �ļ���ȡʧ�ܣ�HTTP ${response.status}����`);
+      if (!response.ok) throw new Error(`JSON 文件读取失败（HTTP ${response.status}）。`);
       return { data: validateData(await response.json()), source: 'JSON' };
     };
     const loaders = window.location.protocol === 'file:'
@@ -111,7 +111,7 @@
       try {
         return await loader();
       } catch (error) {
-        failures.push(error instanceof Error ? error.message : '�޷���ȡ���ݡ�');
+        failures.push(error instanceof Error ? error.message : '无法读取数据。');
       }
     }
     throw new Error(failures.join(' '));
@@ -121,11 +121,11 @@
     const counts = new Map();
     offers.forEach((offer) => counts.set(offer.category, (counts.get(offer.category) || 0) + 1));
     const options = document.createDocumentFragment();
-    const all = element('option', '', `ȫ����${offers.length}��`);
+    const all = element('option', '', `全部（${offers.length}）`);
     all.value = '';
     options.append(all);
     for (const [category, count] of counts) {
-      const option = element('option', '', `${category}��${count}��`);
+      const option = element('option', '', `${category}（${count}）`);
       option.value = category;
       options.append(option);
     }
@@ -222,11 +222,11 @@
     top.append(brandIcon(offer.vendor), heading);
     const badges = element('div', 'card-badges');
     badges.append(badge(thailandLabels[offer.thailand], `badge-thailand-${offer.thailand}`));
-    if (offer.school_email_only) badges.append(badge('����ѧУ����', 'badge-email'));
-    if (offer.status === 'uncertain') badges.append(badge('����', 'badge-uncertain'));
+    if (offer.school_email_only) badges.append(badge('仅认学校邮箱', 'badge-email'));
+    if (offer.status === 'uncertain') badges.append(badge('存疑', 'badge-uncertain'));
     const benefit = element('p', 'card-benefit is-collapsed', offer.benefit);
     benefit.id = `benefit-${offer.id}`;
-    const benefitToggle = element('button', 'benefit-toggle', 'չ��Ȩ��˵��');
+    const benefitToggle = element('button', 'benefit-toggle', '展开权益说明');
     benefitToggle.type = 'button';
     benefitToggle.hidden = true;
     benefitToggle.setAttribute('aria-controls', benefit.id);
@@ -235,44 +235,44 @@
       const expanded = benefitToggle.getAttribute('aria-expanded') !== 'true';
       benefit.classList.toggle('is-collapsed', !expanded);
       benefitToggle.setAttribute('aria-expanded', String(expanded));
-      benefitToggle.textContent = expanded ? '����Ȩ��˵��' : 'չ��Ȩ��˵��';
+      benefitToggle.textContent = expanded ? '收起权益说明' : '展开权益说明';
     });
     card.append(top, badges, benefit, benefitToggle);
 
     if (offer.status === 'uncertain') {
-      card.append(element('p', 'card-reason', `����ԭ��${offer.uncertain_reason}`));
+      card.append(element('p', 'card-reason', `存疑原因：${offer.uncertain_reason}`));
     }
     const details = element('details', 'card-details');
-    details.append(element('summary', '', '�鿴�ʸ�������'));
+    details.append(element('summary', '', '查看资格与详情'));
     const fields = element('dl', 'card-fields');
     [
-      ['�ʸ�', offer.eligibility],
-      ['��֤��ʽ', offer.verify_method],
-      ['���ڻ򳬶�۸�', offer.price_after],
+      ['资格', offer.eligibility],
+      ['验证方式', offer.verify_method],
+      ['到期或超额价格', offer.price_after],
     ].forEach(([label, value]) => {
       fields.append(element('dt', '', label), element('dd', '', value));
     });
     details.append(fields);
-    if (offer.notes.trim()) details.append(element('p', 'card-notes', `��ע��${offer.notes}`));
+    if (offer.notes.trim()) details.append(element('p', 'card-notes', `备注：${offer.notes}`));
 
     const evidence = element('details', 'thailand-evidence');
     evidence.append(
-      element('summary', '', '̩����������'),
+      element('summary', '', '泰国适用依据'),
       element('p', '', offer.thailand_note),
     );
     details.append(evidence);
     card.append(details);
 
     const footer = element('div', 'card-footer');
-    const date = element('time', 'checked-date', `������ ${offer.last_checked}`);
+    const date = element('time', 'checked-date', `核验于 ${offer.last_checked}`);
     date.dateTime = offer.last_checked;
     const parsed = officialUrl(offer.official_url);
     const domain = element('span', 'official-domain', parsed.hostname);
-    const link = element('a', 'official-link', 'ǰ���ٷ�ҳ��');
+    const link = element('a', 'official-link', '前往官方页面');
     link.setAttribute('href', offer.official_url);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `${offer.name}��ǰ���ٷ�ҳ�棨�±�ǩҳ��`);
+    link.setAttribute('aria-label', `${offer.name}：前往官方页面（新标签页）`);
     footer.append(date, domain, link);
     card.append(footer);
     return card;
@@ -296,7 +296,7 @@
     const fragment = document.createDocumentFragment();
     filtered.forEach((offer) => fragment.append(createCard(offer)));
     ui.cards.replaceChildren(fragment);
-    ui.count.textContent = `��ʾ ${filtered.length} / �� ${offers.length} ��`;
+    ui.count.textContent = `显示 ${filtered.length} / 共 ${offers.length} 条`;
     ui.empty.hidden = filtered.length > 0;
     ui.cards.hidden = filtered.length === 0;
     window.requestAnimationFrame(refreshBenefitToggles);
@@ -325,9 +325,9 @@
       restoreState();
       const newest = offers.reduce((latest, offer) => offer.last_checked > latest ? offer.last_checked : latest, '');
       ui.footer.textContent = newest
-        ? `��ʼ������ Grok Bot ���������һ�γɹ��������ڣ�${newest}���Ż���ʱ���ܱ仯�����Թٷ�ҳ��Ϊ׼����������ʹ�á�`
-        : '�����Ż����ݡ��Ż���ʱ���ܱ仯�����Թٷ�ҳ��Ϊ׼����������ʹ�á�';
-      ui.source.textContent = `������Դ��${loaded.source}`;
+        ? `初始数据由 Grok Bot 整理；最近一次成功核验日期：${newest}。优惠随时可能变化，请以官方页面为准。仅供个人使用。`
+        : '暂无优惠数据。优惠随时可能变化，请以官方页面为准。仅供个人使用。';
+      ui.source.textContent = `数据来源：${loaded.source}`;
       ui.search.addEventListener('input', () => render());
       [ui.category, ui.thailand, ui.email, ui.uncertain, ui.sort].forEach((control) => {
         control.addEventListener('change', () => render());
@@ -338,11 +338,11 @@
       window.addEventListener('resize', refreshBenefitToggles);
       render(false);
     } catch (error) {
-      const reason = error instanceof Error ? error.message : '�޷���ȡ���ݡ�';
-      ui.error.textContent = `���ݼ���ʧ�ܣ�${reason} ��ˢ��ҳ�����ԡ����ڱ��ش򿪣���ȷ�� data �ļ�����ͬʱ�� edu-perks.json �� data.js���޸� JSON ������������ data.js��Ҳ�ɲ��� README �ñ��ط������򿪡�`;
+      const reason = error instanceof Error ? error.message : '无法读取数据。';
+      ui.error.textContent = `数据加载失败：${reason} 请刷新页面重试。若在本地打开，请确认 data 文件夹中同时有 edu-perks.json 和 data.js；修改 JSON 后请重新生成 data.js。也可参照 README 用本地服务器打开。`;
       ui.error.hidden = false;
-      ui.count.textContent = '����δ����';
-      ui.source.textContent = '������Դ��������';
+      ui.count.textContent = '数据未载入';
+      ui.source.textContent = '数据来源：不可用';
       ui.cards.hidden = true;
       ui.empty.hidden = true;
     } finally {
