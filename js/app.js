@@ -14,6 +14,11 @@
     count: byId('result-count'),
     source: byId('data-source'),
     cards: byId('cards-grid'),
+    studentSection: byId('student-offers-section'),
+    publicCards: byId('public-resources-grid'),
+    publicSection: byId('public-resources-section'),
+    groupSummary: byId('group-summary'),
+    publicJump: byId('public-resources-jump'),
     empty: byId('empty-state'),
     emptyReset: byId('empty-reset'),
     footer: byId('footer-statement'),
@@ -29,7 +34,15 @@
     unclear: '泰国适用不明',
   };
   const thailandPriority = { yes: 0, unclear: 1, no: 2 };
-  const searchableFields = ['name', 'vendor', 'benefit', 'notes'];
+  const searchableFields = ['name', 'vendor', 'benefit', 'notes', 'regular_access', 'student_extra', 'free_duration', 'price_after'];
+  const offerKindLabels = {
+    bundle: '优惠合集·与单项有重叠',
+    student_free: '学生免费升级',
+    limited_free: '限时免费 / 赠额度',
+    student_discount: '学生付费折扣',
+    public_free: '普通免费资源',
+    unconfirmed: '学生优惠未确认',
+  };
   const textFields = [
     'id', 'name', 'category', 'vendor', 'benefit', 'eligibility',
     'verify_method', 'official_url', 'price_after', 'thailand_note',
@@ -45,7 +58,7 @@
   }
 
   function officialUrl(value) {
-    if (typeof value !== 'string' || !value.startsWith('https://')) {
+    if (typeof value !== 'string' || !value.startsWith('https://') || /\s/u.test(value)) {
       throw new Error('官方链接必须以 https:// 开头。');
     }
     const parsed = new URL(value);
@@ -84,11 +97,32 @@
         throw new Error(`${position}缺少存疑原因 uncertain_reason。`);
       }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(offer.last_checked) ||
+          Number(offer.last_checked.slice(0, 4)) < 1 ||
           Number.isNaN(Date.parse(offer.last_checked)) ||
           new Date(offer.last_checked).toISOString().slice(0, 10) !== offer.last_checked) {
         throw new Error(`${position}的 last_checked 必须为有效的 YYYY-MM-DD 日期。`);
       }
       officialUrl(offer.official_url);
+      if (Object.hasOwn(offer, 'offer_kind') &&
+          (typeof offer.offer_kind !== 'string' || !Object.hasOwn(offerKindLabels, offer.offer_kind))) {
+        throw new Error(`${position}的 offer_kind 格式不正确。`);
+      }
+      ['regular_access', 'student_extra', 'free_duration'].forEach((field) => {
+        if (Object.hasOwn(offer, field) && (typeof offer[field] !== 'string' || !offer[field].trim())) {
+          throw new Error(`${position}的 ${field} 必须为非空字符串。`);
+        }
+      });
+      if (Object.hasOwn(offer, 'value_sources')) {
+        if (!Array.isArray(offer.value_sources)) throw new Error(`${position}的 value_sources 必须为网址数组。`);
+        offer.value_sources.forEach(officialUrl);
+      }
+      if (Object.hasOwn(offer, 'value_checked') &&
+          (typeof offer.value_checked !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(offer.value_checked) ||
+           Number(offer.value_checked.slice(0, 4)) < 1 ||
+           Number.isNaN(Date.parse(offer.value_checked)) ||
+           new Date(offer.value_checked).toISOString().slice(0, 10) !== offer.value_checked)) {
+        throw new Error(`${position}的 value_checked 必须为有效的 YYYY-MM-DD 日期。`);
+      }
     });
     return data;
   }
@@ -201,43 +235,36 @@
     return icon;
   }
 
-  function refreshBenefitToggles() {
-    ui.cards.querySelectorAll('.benefit-toggle').forEach((button) => {
-      const benefit = byId(button.getAttribute('aria-controls'));
-      button.hidden = button.getAttribute('aria-expanded') === 'false' &&
-        benefit.scrollHeight <= benefit.clientHeight + 1;
-    });
-  }
-
   function createCard(offer) {
-    const card = element('article', `perk-card${offer.status === 'uncertain' ? ' is-uncertain' : ''}`);
+    const card = element('article', `perk-card${offer.status === 'uncertain' ? ' is-uncertain' : ''}${offer.offer_kind === 'public_free' ? ' is-public-resource' : ''}`);
     card.dataset.id = offer.id;
     const heading = element('div', 'card-heading');
     heading.append(
       element('p', 'card-vendor', offer.vendor),
-      element('h2', 'card-name', offer.name),
+      element('h4', 'card-name', offer.name),
       element('span', 'card-category', offer.category),
     );
     const top = element('div', 'card-top');
     top.append(brandIcon(offer.vendor), heading);
     const badges = element('div', 'card-badges');
+    if (Object.hasOwn(offerKindLabels, offer.offer_kind)) {
+      badges.append(badge(offerKindLabels[offer.offer_kind], `badge-kind badge-kind-${offer.offer_kind}`));
+    }
     badges.append(badge(thailandLabels[offer.thailand], `badge-thailand-${offer.thailand}`));
     if (offer.school_email_only) badges.append(badge('仅认学校邮箱', 'badge-email'));
     if (offer.status === 'uncertain') badges.append(badge('存疑', 'badge-uncertain'));
-    const benefit = element('p', 'card-benefit is-collapsed', offer.benefit);
-    benefit.id = `benefit-${offer.id}`;
-    const benefitToggle = element('button', 'benefit-toggle', '展开权益说明');
-    benefitToggle.type = 'button';
-    benefitToggle.hidden = true;
-    benefitToggle.setAttribute('aria-controls', benefit.id);
-    benefitToggle.setAttribute('aria-expanded', 'false');
-    benefitToggle.addEventListener('click', () => {
-      const expanded = benefitToggle.getAttribute('aria-expanded') !== 'true';
-      benefit.classList.toggle('is-collapsed', !expanded);
-      benefitToggle.setAttribute('aria-expanded', String(expanded));
-      benefitToggle.textContent = expanded ? '收起权益说明' : '展开权益说明';
+    const comparison = element('dl', 'value-summary');
+    [
+      ['普通免费能用', offer.regular_access || '普通免费版的具体权益尚未核对。', 'value-regular'],
+      ['学生额外获得', offer.student_extra || '额外权益尚未核对，请展开查看完整说明并以官方页面为准。', 'value-extra'],
+      ['免费期限', offer.free_duration || '免费期限尚未核对，请展开查看完整说明。', 'value-duration'],
+      ['之后多少钱', offer.price_after, 'value-price'],
+    ].forEach(([label, value, className]) => {
+      const row = element('div', `value-row ${className}`);
+      row.append(element('dt', '', label), element('dd', '', value));
+      comparison.append(row);
     });
-    card.append(top, badges, benefit, benefitToggle);
+    card.append(top, badges, comparison);
 
     if (offer.status === 'uncertain') {
       card.append(element('p', 'card-reason', `存疑原因：${offer.uncertain_reason}`));
@@ -246,9 +273,9 @@
     details.append(element('summary', '', '查看资格与详情'));
     const fields = element('dl', 'card-fields');
     [
+      ['完整权益说明', offer.benefit],
       ['资格', offer.eligibility],
       ['验证方式', offer.verify_method],
-      ['到期或超额价格', offer.price_after],
     ].forEach(([label, value]) => {
       fields.append(element('dt', '', label), element('dd', '', value));
     });
@@ -261,6 +288,29 @@
       element('p', '', offer.thailand_note),
     );
     details.append(evidence);
+    if (offer.value_sources && offer.value_sources.length) {
+      const sources = element('div', 'value-sources');
+      sources.append(element('p', 'value-sources-label', '权益对比的官方依据'));
+      const list = element('ul', 'value-source-list');
+      [...new Set(offer.value_sources)].forEach((url) => {
+        const parsed = officialUrl(url);
+        const item = element('li');
+        const link = element('a', '', parsed.hostname + parsed.pathname);
+        link.href = parsed.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', `查看 ${offer.name} 的官方权益依据（新标签页）：${parsed.hostname}${parsed.pathname}`);
+        item.append(link);
+        list.append(item);
+      });
+      sources.append(list);
+      if (offer.value_checked) {
+        const checked = element('time', 'value-checked', `权益对比核对于 ${offer.value_checked}`);
+        checked.dateTime = offer.value_checked;
+        sources.append(checked);
+      }
+      details.append(sources);
+    }
     card.append(details);
 
     const footer = element('div', 'card-footer');
@@ -281,7 +331,7 @@
   function render(updateHash = true) {
     const words = ui.search.value.trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
     const filtered = offers.filter((offer) => {
-      const text = searchableFields.map((field) => offer[field]).join('\n').toLocaleLowerCase();
+      const text = searchableFields.map((field) => offer[field] || '').join('\n').toLocaleLowerCase();
       return words.every((word) => text.includes(word)) &&
         (!ui.category.value || offer.category === ui.category.value) &&
         (!ui.thailand.value || offer.thailand === ui.thailand.value) &&
@@ -293,13 +343,27 @@
     } else if (ui.sort.value === 'thailand') {
       filtered.sort((a, b) => thailandPriority[a.thailand] - thailandPriority[b.thailand]);
     }
-    const fragment = document.createDocumentFragment();
-    filtered.forEach((offer) => fragment.append(createCard(offer)));
-    ui.cards.replaceChildren(fragment);
+    const studentFragment = document.createDocumentFragment();
+    const publicFragment = document.createDocumentFragment();
+    let publicCount = 0;
+    filtered.forEach((offer) => {
+      if (offer.offer_kind === 'public_free') {
+        publicFragment.append(createCard(offer));
+        publicCount += 1;
+      } else {
+        studentFragment.append(createCard(offer));
+      }
+    });
+    const studentCount = filtered.length - publicCount;
+    ui.cards.replaceChildren(studentFragment);
+    ui.publicCards.replaceChildren(publicFragment);
+    ui.studentSection.hidden = studentCount === 0;
+    ui.publicSection.hidden = publicCount === 0;
+    ui.groupSummary.textContent = `当前结果：学生权益与待核实优惠 ${studentCount} 条，普通免费资源 ${publicCount} 条。合集与单项可能重叠。`;
+    ui.publicJump.disabled = publicCount === 0;
+    ui.publicJump.textContent = `看普通免费资源（${publicCount}）`;
     ui.count.textContent = `显示 ${filtered.length} / 共 ${offers.length} 条`;
     ui.empty.hidden = filtered.length > 0;
-    ui.cards.hidden = filtered.length === 0;
-    window.requestAnimationFrame(refreshBenefitToggles);
     if (updateHash) saveState();
   }
 
@@ -334,8 +398,11 @@
       });
       ui.clear.addEventListener('click', clearFilters);
       ui.emptyReset.addEventListener('click', clearFilters);
+      ui.publicJump.addEventListener('click', () => {
+        ui.publicSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        byId('public-group-heading').focus({ preventScroll: true });
+      });
       window.addEventListener('hashchange', () => { restoreState(); render(false); });
-      window.addEventListener('resize', refreshBenefitToggles);
       render(false);
     } catch (error) {
       const reason = error instanceof Error ? error.message : '无法读取数据。';
@@ -344,6 +411,10 @@
       ui.count.textContent = '数据未载入';
       ui.source.textContent = '数据来源：不可用';
       ui.cards.hidden = true;
+      ui.publicSection.hidden = true;
+      ui.studentSection.hidden = true;
+      ui.groupSummary.textContent = '';
+      ui.publicJump.disabled = true;
       ui.empty.hidden = true;
     } finally {
       ui.loading.hidden = true;

@@ -72,6 +72,15 @@ select:hover { border-color: var(--line-strong); }
 .result-count { margin: 0; color: var(--muted); font-size: .875rem; }
 .data-source { color: var(--muted); font-size: .875rem; text-align: right; }
 .loading-indicator { padding: 45px 20px; color: var(--muted); text-align: center; }
+.directory-guide { display: flex; align-items: center; justify-content: space-between; gap: 12px 22px; margin: -6px 0 20px; padding: 12px 15px; border-radius: 10px; background: var(--accent-soft); }
+.group-summary { margin: 0; color: var(--muted); font-size: .875rem; }
+.directory-guide .text-button { flex-shrink: 0; }
+.text-button:disabled { color: var(--muted); cursor: default; opacity: .65; text-decoration: none; }
+.offer-group { scroll-margin-top: 24px; }
+.offer-group + .offer-group { margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--line-strong); }
+.group-heading { margin-bottom: 18px; }
+.group-heading h3 { margin: 0 0 5px; font-size: 1.125rem; font-weight: 750; }
+.group-heading p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.7; }
 .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .perk-card { display: flex; flex-direction: column; min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: var(--surface); box-shadow: var(--shadow); overflow-wrap: anywhere; transition: border-color .18s, box-shadow .18s, transform .18s; }
 .perk-card:hover { border-color: var(--line-strong); box-shadow: 0 10px 26px rgb(34 39 75 / 7%); transform: translateY(-2px); }
@@ -86,16 +95,23 @@ select:hover { border-color: var(--line-strong); }
 .card-name { margin: 0; color: var(--ink); font-size: 1.125rem; font-weight: 750; line-height: 1.5; letter-spacing: -.025em; }
 .card-category { display: inline-block; margin-top: 7px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: var(--surface); font-size: .875rem; line-height: 1.55; }
 .card-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; }
-.badge { display: inline-flex; align-items: center; min-height: 27px; padding: 2px 8px; border-radius: 5px; font-size: .875rem; font-weight: 600; line-height: 1.55; }
+.badge { display: inline-flex; align-items: center; min-height: 27px; max-width: 100%; padding: 2px 8px; border-radius: 5px; font-size: .875rem; font-weight: 600; line-height: 1.55; }
 .badge-thailand-yes { color: var(--yes-text); background: var(--yes-bg); }
 .badge-thailand-no { color: var(--no-text); background: var(--no-bg); }
 .badge-thailand-unclear { color: var(--neutral-text); background: var(--neutral-bg); }
 .badge-email { color: var(--accent); background: var(--accent-soft); }
 .badge-uncertain { color: var(--warning-text); background: var(--warning-bg); }
-.card-benefit { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.8; }
-.card-benefit.is-collapsed { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.benefit-toggle { width: fit-content; min-height: 34px; margin: 2px 0 10px; padding: 3px 0; color: var(--accent); background: transparent; font-size: .875rem; font-weight: 600; text-align: left; }
-.benefit-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.badge-kind { color: var(--accent); background: var(--accent-soft); }
+.badge-kind-public_free { color: var(--neutral-text); background: var(--neutral-bg); }
+.badge-kind-unconfirmed { color: var(--warning-text); background: var(--warning-bg); }
+.value-summary { display: grid; gap: 14px; margin: 1px 0 18px; }
+.value-row { min-width: 0; }
+.value-row dt { margin: 0 0 3px; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.value-row dd { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+.value-extra { padding: 11px 12px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.value-extra dt { color: var(--accent); }
+.is-public-resource .value-extra { border-left-color: var(--line-strong); background: var(--surface-soft); }
+.is-public-resource .value-extra dt { color: var(--muted); }
 .card-reason { margin: 0 0 15px; padding: 11px 12px; border-radius: 8px; color: var(--warning-text); background: var(--warning-bg); font-size: 1rem; line-height: 1.7; }
 .card-details { margin-top: 12px; margin-bottom: 20px; }
 .card-details > summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--surface-soft); list-style: none; font-size: .875rem; font-weight: 600; }
@@ -112,6 +128,12 @@ select:hover { border-color: var(--line-strong); }
 .thailand-evidence summary { width: fit-content; max-width: 100%; min-height: 32px; padding: 3px 0; color: var(--accent); font-size: .875rem; font-weight: 600; }
 .thailand-evidence summary::marker { color: var(--muted); font-size: .8em; }
 .thailand-evidence p { margin: 8px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.value-sources { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+.value-sources-label { margin: 0; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.value-source-list { margin: 8px 0; padding-left: 20px; font-size: .875rem; line-height: 1.8; }
+.value-source-list li { padding-left: 2px; }
+.value-source-list a { text-underline-offset: 3px; overflow-wrap: anywhere; }
+.value-checked { color: var(--muted); font-size: .875rem; }
 .card-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--line); }
 .checked-date { display: block; color: var(--muted); font-size: .875rem; }
 .official-domain { display: block; margin-bottom: 10px; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
@@ -175,6 +197,10 @@ select:hover { border-color: var(--line-strong); }
   .toggle-label { gap: 7px; font-size: .875rem; }
   .text-button { padding-left: 0; font-size: .875rem; }
   .results-section { margin-top: 27px; }
+  .directory-guide { align-items: flex-start; flex-direction: column; gap: 4px; padding: 12px 14px; margin-bottom: 20px; }
+  .directory-guide .text-button { min-height: 34px; padding-left: 0; }
+  .offer-group + .offer-group { margin-top: 30px; padding-top: 25px; }
+  .group-heading { margin-bottom: 15px; }
   .results-toolbar { align-items: flex-start; gap: 8px; margin-bottom: 15px; }
   .results-heading-group { flex-direction: column; align-items: flex-start; gap: 3px; }
   .results-heading-group h2 { font-size: 1.125rem; }

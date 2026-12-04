@@ -7,10 +7,10 @@
   <meta name="description" content="学生与教育优惠搜索，权益和资格以厂商官方页面为准。">
   <title>学生优惠工具箱 · Edu Perks</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233c41b8'/%3E%3Cpath d='M20 18h26v7H28v6h15v6H28v7h18v7H20z' fill='white'/%3E%3Ccircle cx='49' cy='15' r='6' fill='%23c4f36b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261204-brand2">
-  <script src="data/data.js" defer></script>
-  <script src="js/brands.js?v=20261204-brand2" defer></script>
-  <script src="js/app.js?v=20261204-brand2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261204-value1">
+  <script src="data/data.js?v=20261204-value1" defer></script>
+  <script src="js/brands.js?v=20261204-value1" defer></script>
+  <script src="js/app.js?v=20261204-value1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到搜索与结果</a>
@@ -31,10 +31,10 @@
       <div class="heading-copy">
         <p class="eyebrow">给学生的工具清单</p>
         <h1 id="page-title">学生优惠工具箱<span class="heading-period" aria-hidden="true">.</span></h1>
-        <p class="page-description">找到喜欢的工具，再看看学生身份能省下多少。<br class="desktop-break">权益、申请资格与泰国适用情况，一起查清楚。</p>
+        <p class="page-description">先看普通账号能用什么，再看学生额外获得什么。<br class="desktop-break">免费多久、之后多少钱，一起查清楚。</p>
       </div>
       <dl class="overview-stats" aria-label="目录概览">
-        <div><dt>条学生优惠</dt><dd id="total-perks">—</dd></div>
+        <div><dt>条收录信息</dt><dd id="total-perks">—</dd></div>
         <div><dt>个工具分类</dt><dd id="category-count">—</dd></div>
         <div class="stat-thailand"><dt>项泰国可用</dt><dd id="thailand-count">—</dd></div>
       </dl>
@@ -75,13 +75,30 @@
     <section class="results-section" aria-labelledby="results-heading">
       <div class="results-toolbar">
         <div class="results-heading-group">
-          <h2 id="results-heading">探索优惠</h2>
+          <h2 id="results-heading">权益目录</h2>
           <p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">正在读取数据</p>
         </div>
         <span id="data-source" class="data-source"></span>
       </div>
+      <div class="directory-guide">
+        <p id="group-summary" class="group-summary"></p>
+        <button id="public-resources-jump" class="text-button" type="button" disabled>看普通免费资源</button>
+      </div>
       <p id="loading-indicator" class="loading-indicator">正在加载优惠，请稍候…</p>
-      <div id="cards-grid" class="cards-grid"></div>
+      <section id="student-offers-section" class="offer-group" aria-labelledby="student-group-heading">
+        <div class="group-heading">
+          <h3 id="student-group-heading">学生权益与待核实优惠</h3>
+          <p>看清学生额外权益；优惠合集与单项可能重叠，存疑项目请先核对。</p>
+        </div>
+        <div id="cards-grid" class="cards-grid"></div>
+      </section>
+      <section id="public-resources-section" class="offer-group public-resources-section" aria-labelledby="public-group-heading" hidden>
+        <div class="group-heading">
+          <h3 id="public-group-heading" tabindex="-1">普通免费资源 · 无需学生身份</h3>
+          <p>符合资源本身的使用条件即可使用，不计为学生专享权益。</p>
+        </div>
+        <div id="public-resources-grid" class="cards-grid"></div>
+      </section>
       <div id="empty-state" class="empty-state" hidden>
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.8 4.8M8 10.7h5.4"></path></svg>
         <h3>暂时没有找到匹配的优惠</h3><p>换个关键词，或清除筛选再看看。</p>

@@ -17,6 +17,23 @@ TEXT_FIELDS = (
     "thailand_note", "notes", "last_checked", "status",
 )
 REQUIRED_FIELDS = TEXT_FIELDS + ("school_email_only",)
+VALUE_TEXT_FIELDS = ("regular_access", "student_extra", "free_duration")
+OFFER_KINDS = {"bundle", "student_free", "limited_free", "student_discount", "public_free", "unconfirmed"}
+
+
+def validate_https_url(url, label):
+    try:
+        parts = urlsplit(url)
+        valid_url = (
+            isinstance(url, str) and url.startswith("https://") and parts.scheme == "https"
+            and bool(parts.hostname) and not parts.username
+            and not parts.password and not any(c.isspace() for c in url)
+        )
+        parts.port
+    except (AttributeError, TypeError, ValueError) as exc:
+        raise ValueError(f"{label}格式无效。") from exc
+    if not valid_url:
+        raise ValueError(f"{label}必须是有效的 https:// 官方网址。")
 
 
 def validate(data):
@@ -55,20 +72,25 @@ def validate(data):
             date.fromisoformat(checked)
         except ValueError as exc:
             raise ValueError(f"{label}的 last_checked 不是有效日期。") from exc
-        url = item["official_url"]
-        try:
-            parts = urlsplit(url)
-            valid_url = (
-                url.startswith("https://") and parts.scheme == "https"
-                and bool(parts.hostname) and not parts.username
-                and not parts.password and not any(c.isspace() for c in url)
-            )
-            # 读取 port 也会检查异常端口或格式错误。
-            parts.port
-        except ValueError as exc:
-            raise ValueError(f"{label}的 official_url 格式无效。") from exc
-        if not valid_url:
-            raise ValueError(f"{label}的 official_url 必须是有效的 https:// 官方网址。")
+        validate_https_url(item["official_url"], f"{label}的 official_url ")
+        if "offer_kind" in item and (not isinstance(item["offer_kind"], str) or item["offer_kind"] not in OFFER_KINDS):
+            raise ValueError(f"{label}的 offer_kind 必须为支持的权益类型。")
+        for key in VALUE_TEXT_FIELDS:
+            if key in item and (not isinstance(item[key], str) or not item[key].strip()):
+                raise ValueError(f"{label}的 {key} 必须为非空字符串。")
+        if "value_sources" in item:
+            if not isinstance(item["value_sources"], list):
+                raise ValueError(f"{label}的 value_sources 必须为网址数组。")
+            for url in item["value_sources"]:
+                validate_https_url(url, f"{label}的 value_sources 网址")
+        if "value_checked" in item:
+            checked = item["value_checked"]
+            if not isinstance(checked, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):
+                raise ValueError(f"{label}的 value_checked 必须为 YYYY-MM-DD。")
+            try:
+                date.fromisoformat(checked)
+            except ValueError as exc:
+                raise ValueError(f"{label}的 value_checked 不是有效日期。") from exc
 
 
 def main():
